@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+        
+        body {
+            background: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .iphone-frame {
+            width: 375px;
+            height: 700px;
+            background: #1f1f1f;
+            border-radius: 42px;
+            padding: 10px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        
+        .iphone-frame::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 130px;
+            height: 25px;
+            background: #1f1f1f;
+            border-radius: 0 0 16px 16px;
+            z-index: 1000;
+        }
+        
+        .iphone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #e8f5e9 0%, #f1f8e9 100%);
+            border-radius: 35px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .status-bar {
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 22px;
+            padding-top: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1f1f1f;
+        }
+        
+        .chat-header {
+            background: white;
+            padding: 11px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+        
+        .chat-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
+        
+        .chat-info h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1f1f1f;
+            margin: 0;
+        }
+        
+        .chat-info p {
+            font-size: 11px;
+            color: #666;
+            margin: 0;
+        }
+        
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .message {
+            display: flex;
+            margin-bottom: 8px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message.user {
+            justify-content: flex-end;
+        }
+        
+        .message.assistant {
+            justify-content: flex-start;
+        }
+        
+        .message-bubble {
+            max-width: 75%;
+            padding: 9px 13px;
+            border-radius: 16px;
+            font-size: 13.5px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+        
+        .message.user .message-bubble {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 2px 6px rgba(102, 126, 234, 0.25);
+        }
+        
+        .message.assistant .message-bubble {
+            background: white;
+            color: #1f1f1f;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        
+        .empty-state {
+            text-align: center;
+            color: #999;
+            margin-top: 120px;
+            font-size: 14px;
+        }
+        
+        .messages-area::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .messages-area::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.15);
+            border-radius: 10px;
+        }
+        
+        .chat-input-area {
+            background: white;
+            padding: 10px 12px 22px 12px;
+            border-top: 1px solid #e8e8e8;
+        }
+        
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f4f4f5;
+            border-radius: 20px;
+            padding: 6px 6px 6px 14px;
+        }
+        
+        .input-wrapper input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 14px;
+            color: #1f1f1f;
+        }
+        
+        .input-wrapper input::placeholder {
+            color: #999;
+        }
+        
+        .send-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            color: white;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .send-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <div class="iphone-frame">
+        <div class="iphone-screen">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 📡 🔋</span>
+            </div>
+            <div class="chat-header">
+                <div class="chat-avatar">🤖</div>
+                <div class="chat-info">
+                    <h3>AI ასისტენტი</h3>
+                    <p>ონლაინ</p>
+                </div>
+            </div>
+            <div class="messages-area" id="messages">
+                <div class="empty-state">დაიწყეთ საუბარი...</div>
+            </div>
+            <div class="chat-input-area">
+                <div class="input-wrapper">
+                    <input type="text" id="messageInput" placeholder="შეტყობინება..." disabled>
+                    <button class="send-btn" disabled>▲</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Listen for messages from parent
+        window.addEventListener('message', (event) => {
+            if (event.data.type === 'UPDATE_MESSAGES') {
+                updateMessages(event.data.messages);
+            }
+        });
+        
+        function updateMessages(messages) {
+            const messagesArea = document.getElementById('messages');
+            
+            if (messages.length === 0) {
+                messagesArea.innerHTML = '<div class="empty-state">დაიწყეთ საუბარი...</div>';
+                return;
+            }
+            
+            messagesArea.innerHTML = messages.map(msg => `
+                <div class="message ${msg.role}">
+                    <div class="message-bubble">${escapeHtml(msg.content)}</div>
+                </div>
+            `).join('');
+            
+            // Auto scroll
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
